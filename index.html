@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d2d">
+<title>A M Rabbani Mart | Online Grocery</title>
+<style>
+:root{--green:#123d2d;--green2:#1d5a40;--cream:#f7f4eb;--gold:#c8a85a;--ink:#17251e;--muted:#6e7b72;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--green);color:white;padding:16px 5%;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0002}
+.top{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:Georgia,serif;font-size:20px;letter-spacing:1px;font-weight:bold}.brand small{display:block;font:10px Arial;letter-spacing:3px;color:#e2cc8d;margin-top:4px}
+.cartbtn{border:1px solid #ffffff70;border-radius:30px;padding:10px 14px;color:white;background:transparent;font-weight:bold}
+main{max-width:1120px;margin:auto;padding:0 18px 60px}
+.hero{margin:24px 0 20px;border-radius:24px;overflow:hidden;background:linear-gradient(115deg,#123d2d,#286347 65%,#8b7845);color:white;padding:36px 26px;min-height:230px;display:flex;align-items:center}
+.hero h1{font: bold clamp(30px,7vw,54px)/1.05 Georgia,serif;margin:10px 0}.hero p{max-width:460px;color:#e9eee8;line-height:1.6}.eyebrow{color:#e6d49d;letter-spacing:3px;font-size:11px;font-weight:bold}
+.pill{display:inline-block;border:1px solid #e6d49d;border-radius:30px;padding:8px 12px;color:#f4e5b8;font-size:11px;letter-spacing:1px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:30px;padding:12px 18px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--gold);color:#1d281f}.secondary{background:#ffffff18;border:1px solid #ffffff80;color:white}
+.notice{background:#fff8df;border:1px solid #e8d9a8;border-radius:12px;padding:12px 14px;color:#5b4b20;font-size:13px;line-height:1.5;margin:18px 0}
+.tools{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}.search{flex:1;min-width:190px;padding:13px 15px;border:1px solid #deded3;border-radius:12px;background:white;font-size:15px}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.cat{white-space:nowrap;border:1px solid #d9dfd7;background:#fff;border-radius:30px;padding:9px 14px;color:var(--green);cursor:pointer}.cat.active{background:var(--green);color:white}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:22px 0 14px}.sectionhead h2{font:26px Georgia,serif;margin:0;color:var(--green)}.sectionhead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:white;border:1px solid #e9e7dd;border-radius:16px;overflow:hidden;box-shadow:0 5px 16px #142d1a08}
+.art{height:115px;background:linear-gradient(135deg,#e6eadc,#f6e8c7);display:flex;align-items:center;justify-content:center;font-size:44px}
+.pbody{padding:13px}.tag{font-size:10px;color:#7b815e;text-transform:uppercase;letter-spacing:1.2px}.pbody h3{font-size:15px;margin:7px 0 5px}.price{font-weight:bold;color:var(--green);font-size:14px}.pbody small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.add{width:100%;margin-top:12px;background:var(--green);color:white;padding:10px;border:0;border-radius:9px;font-weight:bold}
+footer{background:var(--green);color:#e8eee8;padding:28px 18px;text-align:center;line-height:1.7;font-size:13px}footer strong{font:22px Georgia,serif;color:white}
+.cartpanel{position:fixed;inset:0;background:#0007;z-index:10;display:none;justify-content:flex-end}.cartpanel.open{display:flex}.drawer{background:#fff;width:min(100%,430px);height:100%;padding:20px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center}.drawer h2{font:26px Georgia,serif;color:var(--green)}.close{border:0;background:#eee;border-radius:50%;width:36px;height:36px;font-size:20px}
+.cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}.qty button{border:1px solid #ddd;background:white;border-radius:6px;padding:3px 8px}.total{font-size:18px;font-weight:bold;display:flex;justify-content:space-between;margin:18px 0}
+.checkout{display:grid;gap:9px}.checkout input,.checkout textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;font:14px Arial}.checkout .btn{width:100%;text-align:center}.whatsapp{background:#168c4b;color:white}.upi{background:#e8d9ad;color:#263323}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:150px}.hero{padding:48px}.brand{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">A M RABBANI MART<small>GROCERY • DAILY ESSENTIALS</small></div><button class="cartbtn" onclick="openCart()">🛒 Cart <span id="count">0</span></button></div></header>
+<main>
+<section class="hero"><div><span class="eyebrow">WELCOME TO YOUR NEIGHBOURHOOD STORE</span><h1>Fresh Choices.<br>Better Prices.</h1><p>Shop everyday groceries, pantry essentials and frozen favourites from A M Rabbani Mart.</p><span class="pill">QUALITY • VALUE • CONVENIENCE</span><div class="actions"><a class="btn primary" href="#shop">Shop groceries</a><a class="btn secondary" href="#contact">Contact store</a></div></div></section>
+<div class="notice"><b>Store setup required:</b> This is your starter catalogue. Add your real prices, WhatsApp number and UPI ID in the setup section of this file before publishing. Orders and payments are not active until you do.</div>
+<div class="tools"><input class="search" id="search" placeholder="Search rice, atta, oil..." oninput="render()"></div>
+<div class="categories" id="categories"></div>
+<section id="shop"><div class="sectionhead"><h2>Shop our collection</h2><span>Everyday essentials</span></div><div class="grid" id="products"></div></section>
+<section id="contact" style="margin-top:35px;background:#e9ecdf;padding:22px;border-radius:18px"><h2 style="font:26px Georgia,serif;color:#123d2d;margin-top:0">Visit A M Rabbani Mart</h2><p style="line-height:1.6;color:#526258">For product availability, delivery details and bulk orders, contact our store directly.</p><p><b>Address:</b> Add your shop address here</p><p><b>Opening hours:</b> Add store timings here</p></section>
+</main>
+<footer><strong>A M RABBANI MART</strong><br>Fresh Choices. Better Prices.<br>© <span id="year"></span> A M Rabbani Mart</footer>
+<div class="cartpanel" id="panel" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerhead"><h2>Your basket</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div class="total"><span>Total</span><span id="total">₹0</span></div><div class="checkout"><input id="customer" placeholder="Your name"><input id="phone" placeholder="Your phone number"><textarea id="address" rows="2" placeholder="Delivery address"></textarea><button class="btn whatsapp" onclick="whatsappOrder()">Order on WhatsApp</button><button class="btn upi" onclick="payUPI()">Pay using UPI</button><small style="color:#69756d;line-height:1.5">UPI payment opens your payment app. The store must verify the payment in its bank/UPI app before confirming the order.</small></div></div></div>
+<script>
+// ===== STORE SETUP: replace these values before publishing =====
+const STORE_WHATSAPP = "91XXXXXXXXXX"; // country code + number, digits only
+const STORE_UPI_ID = "yourupi@bank";   // your merchant UPI ID
+const STORE_NAME = "A M Rabbani Mart";
+// Set each product's price in rupees. Replace 0 with your actual selling price.
+const products = [
+ {id:1,name:"Basmati Rice",category:"Rice & Grains",unit:"per kg",price:0,emoji:"🍚"},
+ {id:2,name:"Wheat Atta",category:"Rice & Grains",unit:"per pack",price:0,emoji:"🌾"},
+ {id:3,name:"Toor Dal",category:"Pulses & Dals",unit:"per kg",price:0,emoji:"🫘"},
+ {id:4,name:"Cooking Oil",category:"Oil & Essentials",unit:"per litre",price:0,emoji:"🫒"},
+ {id:5,name:"Frozen French Fries",category:"Frozen Foods",unit:"per pack",price:0,emoji:"🍟"},
+ {id:6,name:"Biscuits & Snacks",category:"Biscuits & Snacks",unit:"per pack",price:0,emoji:"🍪"}
+];
+let category="All", cart={};
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+document.getElementById("year").textContent=new Date().getFullYear();
+function renderCats(){let cats=["All",...new Set(products.map(p=>p.category))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${c===category?'active':''}" onclick="category='${c}';render()">${c}</button>`).join("")}
+function render(){renderCats();let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(category==="All"||p.category===category)&&p.name.toLowerCase().includes(q));document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="art">${p.emoji}</div><div class="pbody"><div class="tag">${p.category}</div><h3>${p.name}</h3><div class="price">${p.price>0?money(p.price):"Price to be updated"}</div><small>${p.unit}</small><button class="add" onclick="add(${p.id})" ${p.price<=0?"disabled style='opacity:.45'":""}>${p.price>0?"Add to basket":"Add price first"}</button></div></article>`).join("")||"<p>No products found.</p>";}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){let items=products.filter(p=>cart[p.id]);document.getElementById("count").textContent=items.reduce((s,p)=>s+cart[p.id],0);document.getElementById("cartitems").innerHTML=items.length?items.map(p=>`<div class="cartrow"><div><b>${p.name}</b><br>${money(p.price)} × ${cart[p.id]}</div><div class="qty"><button onclick="change(${p.id},-1)">−</button> ${cart[p.id]} <button onclick="change(${p.id},1)">+</button></div></div>`).join(""):'<div class="empty">Your basket is empty.</div>';document.getElementById("total").textContent=money(items.reduce((s,p)=>s+p.price*cart[p.id],0))}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById("panel").classList.add("open");updateCart()}
+function closeCart(){document.getElementById("panel").classList.remove("open")}
+function orderText(){let items=products.filter(p=>cart[p.id]);let total=items.reduce((s,p)=>s+p.price*cart[p.id],0);let lines=items.map(p=>`${p.name} x ${cart[p.id]} = ${money(p.price*cart[p.id])}`).join("\n");return `Order for ${STORE_NAME}\n${lines}\nTotal: ${money(total)}\nName: ${document.getElementById("customer").value}\nPhone: ${document.getElementById("phone").value}\nAddress: ${document.getElementById("address").value}`}
+function validate(){if(!products.some(p=>cart[p.id])){alert("Please add products to your basket.");return false}if(!document.getElementById("customer").value.trim()||!document.getElementById("phone").value.trim()||!document.getElementById("address").value.trim()){alert("Please enter your name, phone number and delivery address.");return false}return true}
+function whatsappOrder(){if(!validate())return;if(!/^91\d{10}$/.test(STORE_WHATSAPP)){alert("Store WhatsApp number has not been configured yet.");return}window.open("https://wa.me/"+STORE_WHATSAPP+"?text="+encodeURIComponent(orderText()),"_blank")}
+function payUPI(){if(!validate())return;if(!/^[\w.-]+@[\w.-]+$/.test(STORE_UPI_ID)){alert("Store UPI ID has not been configured yet.");return}let total=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);let url="upi://pay?pa="+encodeURIComponent(STORE_UPI_ID)+"&pn="+encodeURIComponent(STORE_NAME)+"&am="+total.toFixed(2)+"&cu=INR&tn="+encodeURIComponent("Grocery order");window.location.href=url}
+render();updateCart();
+</script>
+</body></html>
